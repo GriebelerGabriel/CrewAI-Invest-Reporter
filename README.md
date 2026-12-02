@@ -146,7 +146,7 @@ with its own budget, rate limit and allowed models.
 2. Put it in `.env`:
    ```bash
    BIFROST_BASE_URL=https://<gateway host>/v1   # from anywhere, over HTTPS
-   # BIFROST_BASE_URL=http://<gateway private IP>:8080/v1   # OCI instance in the same VCN
+   # BIFROST_BASE_URL=http://127.0.0.1:8080/v1   # only on the gateway's own VM
    BIFROST_API_KEY=sk-bf-...
    MODEL=openai/gpt-4.1-mini                    # or anthropic/..., gemini/...
    ```
@@ -157,7 +157,9 @@ reverse proxy on the gateway VM, with a per-IP rate limit. Every other path retu
 requests for any other hostname or the bare IP are refused. The dashboard is not public: open
 it through an SSH tunnel (`ssh -L 8080:127.0.0.1:8080 bifrost`, then http://localhost:8080).
 
-`MODEL` must be a model the virtual key allows, written `provider/model`. Without `MODEL`,
+`MODEL` must be a model the virtual key allows, written as the gateway names it: when OpenAI
+is reached through OpenRouter that is `openrouter/openai/gpt-4.1-mini`. `GET /v1/models` with
+the key lists them. Without `MODEL`,
 `openai/gpt-4.1-mini` is used. The key is sent both as `Authorization: Bearer` and as
 Bifrost's `x-bf-vk` header.
 

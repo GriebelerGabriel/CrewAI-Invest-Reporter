@@ -9,17 +9,29 @@ daily_summary_task:
 
     Rules:
     - Write in Brazilian Portuguese (pt-BR), 2 to 5 bullet points starting with "- ", the most
-      important first, each one or two sentences.
-    - End every bullet with the numbers of the items it is based on, in brackets: [2] or [1, 4].
-    - Use only facts written in the items and quote figures exactly. Do not invent or infer
-      anything, and do not add interpretations or conclusions of your own.
-    - Do not state the stock's current or closing price: the email shows it separately.
+      important first. Each bullet is ONE sentence.
+    - Each bullet restates what one item says (or several items reporting the same fact),
+      attributed to its source ("segundo o Money Times", "em Fato Relevante"), and ends with
+      the item numbers in brackets: [2] or [1, 4].
+    - Say only what the items say. A headline is all you know about a news item: do not
+      complete it with causes, consequences, impacts, expectations or context. Never write
+      "deve impactar", "refletindo", "indicando", "o que mostra" or similar, unless an item
+      says exactly that.
+    - Quote figures exactly as written. Do not state the stock's current or closing price:
+      the email shows it separately.
     - Prefer the official documents; mention a document by its title.
     - Ignore items that are not about {company}, and low-signal ones: quote recaps,
       "quanto renderia" pieces, and market roundups that only list {ticker} among many stocks.
     - Never recommend buying, selling or holding, and give no price targets of your own. An
-      analyst's recommendation reported in the news may be mentioned, saying who made it.
+      analyst's recommendation reported in an item may be mentioned, saying who made it.
     - If no item is relevant to {company}, answer exactly: Sem novidades relevantes.
+
+    Example. Item [2] is the headline "Vale (VALE3): Adota Política de Sanções e Controles de
+    Exportação - Acionista.com.br".
+    Good: "- A Vale adotou uma Política de Sanções e Controles de Exportação, segundo o
+    Acionista.com.br. [2]"
+    Bad: "- A Vale adotou uma nova política de sanções, que deve impactar seus processos de
+    compliance. [2]" (the impact is not in the item)
   expected_output: >
     2 to 5 plain-text bullet points in pt-BR, each ending with its item numbers in brackets
     (no headings, no code fences), or exactly "Sem novidades relevantes."
